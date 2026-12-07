@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:EbePowietrze.ViewModels"
+             x:Class="EbePowietrze.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="Kraków - Powietrze">
+
+    <RefreshView IsRefreshing="{Binding IsRefreshing}"
+                 Command="{Binding PociagnijOdswiezCommand}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <Label Text="Aktualny stan powietrza (Kraków)"
+                       FontSize="22"
+                       FontAttributes="Bold" />
+
+                <Label Text="{Binding StatusAktualnosci}"
+                       FontSize="12"
+                       TextColor="Gray" />
+
+                <Frame IsVisible="{Binding CzyJestBlad}"
+                       BackgroundColor="#FFEBEE"
+                       BorderColor="Red"
+                       Padding="12">
+                    <Label Text="{Binding KomunikatBledu}"
+                           TextColor="#B71C1C"
+                           FontAttributes="Bold" />
+                </Frame>
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   HorizontalOptions="Center" />
+
+                <Frame BorderColor="{Binding KolorPm10}" Padding="15" CornerRadius="10">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Pył zawieszony PM10" FontSize="14" TextColor="Gray" />
+                        <Label Text="{Binding Pm10, StringFormat='{0:F1} µg/m³', TargetNullValue='—'}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{Binding KolorPm10}" />
+                        <Label Text="{Binding OcenaPm10}" FontSize="13" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" RowDefinitions="Auto,Auto" RowSpacing="10">
+                    <Frame Grid.Row="0" Grid.Column="0" Padding="12" CornerRadius="10">
+                        <VerticalStackLayout>
+                            <Label Text="PM 2.5" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding Pm25, StringFormat='{0:F1} µg/m³', TargetNullValue='—'}"
+                                   FontSize="20" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Row="0" Grid.Column="1" Padding="12" CornerRadius="10">
+                        <VerticalStackLayout>
+                            <Label Text="Indeks EAQI" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding EuropeanAqi, TargetNullValue='—'}"
+                                   FontSize="20" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Padding="12" CornerRadius="10">
+                        <VerticalStackLayout>
+                            <Label Text="Indeks UV" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding UvIndex, StringFormat='{0:F1}', TargetNullValue='—'}"
+                                   FontSize="20" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <Button Text="Odśwież dane"
+                        Command="{Binding OdswiezCommand}"
+                        Margin="0,10,0,0" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

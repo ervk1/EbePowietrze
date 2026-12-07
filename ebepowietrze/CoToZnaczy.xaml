@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:EbePowietrze.ViewModels"
+             x:Class="EbePowietrze.CoToZnaczyPage"
+             x:DataType="vm:MainViewModel"
+             Title="Co to znaczy?">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Co te wyniki oznaczają dla Ciebie?"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+
+            <Frame BorderColor="{Binding KolorPm10}" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Zalecenie dotyczące jakości powietrza"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{Binding KolorPm10}" />
+                    <Label Text="{Binding PoradaDlaMieszkanca}"
+                           FontSize="15" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Promieniowanie UV"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding PoradaUv}"
+                           FontSize="15" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#F5F5F5" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Skąd biorą się te normy?"
+                           FontSize="15"
+                           FontAttributes="Bold" />
+                    <Label Text="• Norma dobowa PM10 wynosi 50 µg/m³ (wg wytycznych GIOŚ i WHO)." FontSize="13" />
+                    <Label Text="• Poziom informowania (powyżej 100 µg/m³) oznacza realne zagrożenie dla zdrowia." FontSize="13" />
+                    <Label Text="• Indeks UV powyżej 3 wymaga ochrony oczu i skóry." FontSize="13" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
